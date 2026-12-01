@@ -1,0 +1,26 @@
+@mixin cross-transition($args...) {
+  -webkit-transition: $args;
+     -moz-transition: $args;
+       -o-transition: $args;
+          transition: $args;
+}
+
+@mixin cross-transform($property) {
+  -webkit-transform: $property;
+     -moz-transform: $property;
+      -ms-transform: $property;
+       -o-transform: $property;
+          transform: $property;
+}
+
+@mixin tarjeta-summum {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.08);
+    @include cross-transition(transform 0.35s ease, box-shadow 0.35s ease);
+
+    &:hover {
+        @include cross-transform(translateY(-8px));
+        box-shadow: 0 15px 30px rgba(11, 37, 69, 0.16);
+    }
+}

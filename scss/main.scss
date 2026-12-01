@@ -1,0 +1,168 @@
+@import 'variables';
+@import 'mixins';
+
+body {
+    font-family: $fuente-principal;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: $color-texto;
+    font-size: clamp(14px, 1.5vw, 16px);
+}
+
+.font-serif { font-family: $fuente-serif; }
+.bg-dark-summum { background-color: $color-primario !important; }
+.text-primary-summum { color: $color-primario !important; }
+.text-gold { color: $color-acento !important; }
+.bg-gold { background-color: $color-acento !important; }
+.border-gold { border-color: $color-acento !important; }
+
+.btn-gold {
+    background-color: $color-acento;
+    color: #111;
+    border: 1px solid $color-acento;
+    @include cross-transition(all 0.3s ease);
+    &:hover { background-color: #b08c46; color: #fff; }
+}
+
+.btn-outline-gold {
+    color: $color-primario;
+    border-color: $color-acento;
+    @include cross-transition(all 0.3s ease);
+    &:hover { background-color: $color-primario; color: $color-acento; border-color: $color-primario; }
+}
+
+.divider-gold {
+    width: 60px;
+    height: 3px;
+    background-color: $color-acento;
+}
+
+/* EFECTO DE TRANSICIÓN AL DESLIZAR (SCROLL REVEAL) */
+.reveal {
+    opacity: 0;
+    @include cross-transform(translateY(35px));
+    @include cross-transition(opacity 0.9s ease-out, transform 0.9s ease-out);
+
+    &.active {
+        opacity: 1;
+        @include cross-transform(translateY(0));
+    }
+}
+
+/* HERO SECTION CON CAPA OSCURA QUE CUBRE EXACTAMENTE EL CONTENEDOR */
+.hero-summum {
+    height: 75vh;
+    margin-top: 56px;
+    position: relative;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(11, 37, 69, 0.70), rgba(11, 37, 69, 0.88));
+    z-index: 2;
+}
+
+.carousel-caption {
+    z-index: 3 !important;
+}
+
+.bg-overlay-dark {
+    background: rgba(11, 37, 69, 0.85);
+}
+
+.header__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+.plato-card {
+    @include tarjeta-summum;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.plato-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: $color-primario;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.plato-img-tag {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    @include cross-transition(transform 0.4s ease);
+
+    .plato-card:hover & {
+        @include cross-transform(scale(1.06));
+    }
+}
+
+.plato-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+/* BARRA DE REDES SOCIALES */
+.social-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    background-color: rgba(197, 160, 89, 0.15);
+    color: $color-acento;
+    border: 1px solid $color-acento;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    @include cross-transition(all 0.3s ease);
+
+    &:hover {
+        background-color: $color-acento;
+        color: #0b2545;
+        @include cross-transform(translateY(-3px));
+    }
+}
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1055;
+}
+
+@media screen and (max-width: 768px) {
+    .header__nav { justify-content: center; gap: 15px; }
+    .hero-summum { height: 60vh; }
+}

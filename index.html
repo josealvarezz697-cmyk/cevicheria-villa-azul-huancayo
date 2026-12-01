@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cevichería Villa Azul | Alta Cocina Marina</title>
+  <link rel="icon" href="img/logo_%20cevicheria2.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800;9..144,900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <script>window.fb=function(i){i.onerror=null;i.src="img/logo_%20cevicheria2.jpeg";i.classList.add("is-fallback")};</script>
+</head>
+<body>
+  <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index:1085;margin-top:70px"></div>
+
+  <!-- NAVEGACIÓN -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="brand" href="#inicio"><img src="img/logo_%20cevicheria2.jpeg" alt="Logo Villa Azul"><span>Villa Azul</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#inicio" class="is-active">Inicio</a>
+        <a href="#carta">Carta</a>
+        <a href="#combos">Combos</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#contacto">Contacto</a>
+        <i class="nav__ink"></i>
+      </nav>
+      <div class="nav__actions">
+        <!-- ADMIN: solo visible si inicias sesión con las credenciales de administrador -->
+        <div class="adm d-none" id="admWrap">
+          <button class="adm__btn" id="admBtn" aria-haspopup="true">Administración <i class="adm__car"></i></button>
+          <ul class="adm__menu" role="menu">
+            <li><button data-go="dsResumen" role="menuitem">Resumen del día</button></li>
+            <li><button data-go="dsHoras" role="menuitem">Ventas por hora</button></li>
+            <li><button data-go="dsTop" role="menuitem">Más vendidos</button></li>
+            <li><button data-go="dsPedidos" role="menuitem">Pedidos del día</button></li>
+            <li class="sep"><button id="admOut" role="menuitem">Cerrar sesión</button></li>
+          </ul>
+        </div>
+        <button class="cart" id="btnCarrito" aria-label="Abrir carrito"><span>Carrito</span> <b id="cartCount">0</b></button>
+        <!-- CUENTA: icono de persona para iniciar sesión (con sesión iniciada muestra un mini menú al pasar el cursor) -->
+        <div class="acct" id="acctWrap">
+          <button class="acct__btn" id="btnLogin" aria-label="Iniciar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c0-4.5 3.7-7.2 8.2-7.2s8.2 2.7 8.2 7.2z"/></svg><i class="acct__dot"></i></button>
+          <div class="acct__menu"><span id="acctHello">Hola</span><button id="btnSalir">Cerrar sesión</button></div>
+        </div>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <div class="fadetop" id="fadeTop"></div>
+
+  <!-- HERO CON ANILLO 3D -->
+  <section class="hero" id="inicio">
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="hero__in">
+      <div>
+        <h1>Del mar peruano a tu mesa en Huancayo</h1>
+        <p>Una propuesta contemporánea que eleva la sazón marina tradicional del norte peruano a una experiencia de alta cocina.</p>
+        <div class="hero__cta">
+          <a href="#carta" class="btn-aji">Explorar carta</a>
+          <a href="#combos" class="btn-ghost">Ver duos y trios</a>
+        </div>
+      </div>
+      <div class="stage" id="stage" aria-label="Platos destacados, arrastra para girar">
+        <div class="floor" aria-hidden="true"></div>
+        <button class="stage__nav prev" id="ringPrev" aria-label="Plato anterior">‹</button>
+        <div class="ring" id="ring"></div>
+        <button class="stage__nav next" id="ringNext" aria-label="Plato siguiente">›</button>
+        <!-- DECORACIÓN 3D FLOTANTE (limón y ají): borra estos dos <svg class="deco"> si no te gusta -->
+        <svg class="deco deco--lemon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#c9dc4b"/><circle cx="32" cy="32" r="25" fill="#f4f1a8"/><g stroke="#c9dc4b" stroke-width="2.5"><path d="M32 8v48M8 32h48M15 15l34 34M49 15L15 49"/></g><circle cx="32" cy="32" r="4" fill="#c9dc4b"/></svg>
+        <svg class="deco deco--aji" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10c30-6 48 14 40 42-2 6-10 6-10 0 4-18-8-28-24-26-6 1-12-8-6-16z" fill="#E23A2E"/><path d="M8 12c2-5 8-6 11-3" stroke="#2f8f4e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <div class="stage__label"><div class="stage__txt"><strong id="ringName"></strong><b id="ringPrice"></b></div><button class="add" id="ringAdd">Agregar</button></div>
+        <div class="ring-dots" id="ringDots"></div>
+      </div>
+    </div>
+    <div class="waves" aria-hidden="true">
+      <svg class="w2" viewBox="0 0 2400 120" preserveAspectRatio="none"><path fill="#9fdcf3" d="M0 60q150-50 300 0t300 0t300 0t300 0t300 0t300 0t300 0t300 0V120H0Z"/></svg>
+      <svg class="w1" viewBox="0 0 2400 120" preserveAspectRatio="none"><path fill="#F2FAFD" d="M0 80q150-40 300 0t300 0t300 0t300 0t300 0t300 0t300 0t300 0V120H0Z"/></svg>
+    </div>
+  </section>
+
+  <section class="intro wrap reveal">
+    <h2>De la Costa Norte a Huancayo</h2>
+    <p>En <strong>Cevichería Villa Azul</strong> fusionamos los tesoros de nuestro mar peruano con técnicas contemporáneas. Cada plato cuenta una historia de frescura y dedicación.</p>
+  </section>
+
+  <main class="wrap" id="carta-top">
+    <div class="chips" id="chips" role="tablist" aria-label="Filtrar carta">
+      <button class="chip on" data-f="all">Toda la carta</button>
+      <button class="chip" data-f="platos">Platos</button>
+      <button class="chip" data-f="combos">Combos</button>
+      <button class="chip" data-f="guarniciones">Guarniciones</button>
+      <button class="chip" data-f="bebidas">Bebidas</button>
+    </div>
+    <div id="menu"></div>
+
+    <section id="experiencias" class="menu-sec reveal">
+      <header><h3>Experiencias y momentos Villa Azul</h3></header>
+      <div id="experienciasCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#experienciasCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#experienciasCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#experienciasCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner" style="height:400px">
+          <div class="carousel-item active h-100">
+            <img src="img/5f7b425f-5ad4-4333-b441-f898579b2672.jpg" class="d-block w-100 h-100 object-fit-cover" alt="Ambiente" onerror="fb(this)">
+            <div class="carousel-caption bg-overlay-dark p-3"><h5 class="display text-white">Ambiente exclusivo y cálido</h5><p class="small mb-0">Disfruta de la mejor compañía en nuestras instalaciones diseñadas para tu confort.</p></div>
+          </div>
+          <div class="carousel-item h-100">
+            <img src="https://media.istockphoto.com/id/1408097637/es/foto/mesa-de-un-restaurante-con-gente-comiendo-platos-peruanos.jpg?s=612x612&w=0&k=20&c=9aE_bdWPWQ8UOMbJ4m15dwImvhsRPIcyb4Y5zoMbOvM=" class="d-block w-100 h-100 object-fit-cover" alt="Platos" onerror="fb(this)">
+            <div class="carousel-caption bg-overlay-dark p-3"><h5 class="display text-white">Presentación de autor</h5><p class="small mb-0">Cada plato es preparado al momento con los más altos estándares de frescura.</p></div>
+          </div>
+          <div class="carousel-item h-100">
+            <img src="img/Captura.png" class="d-block w-100 h-100 object-fit-cover" alt="Atención" onerror="fb(this)">
+            <div class="carousel-caption bg-overlay-dark p-3"><h5 class="display text-white">Atención personalizada</h5><p class="small mb-0">Nuestro equipo está listo para brindarte una experiencia culinaria inolvidable.</p></div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#experienciasCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#experienciasCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contacto">
+    <!-- FONDO DE PUNTOS DEL FOOTER (borra esta línea para quitarlo) --><div class="foot__dots" aria-hidden="true"></div>
+    <div class="wrap foot__grid">
+      <div class="foot__brand">
+        <img src="img/logo_%20cevicheria2.jpeg" alt="Villa Azul" width="84" height="84">
+        <h3>Cevichería Villa Azul</h3>
+        <p>La sazón marina del norte peruano, preparada al momento en Huancayo.</p>
+        <a class="btn-aji" href="https://wa.me/51932080615" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul class="foot__list">
+          <li><span>Teléfono</span><a href="tel:+51932080615">932 080 615</a></li>
+          <li><span>Ubicación</span>Huancayo, Perú</li>
+          <li><span>RUC</span>10403210698</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <!-- REDES: cambia cada href por el enlace real de tu perfil. Los logos se cargan desde la red (cdn.simpleicons.org) -->
+        <div class="social">
+          <a class="soc soc--fb" href="https://www.facebook.com/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/facebook/ffffff" alt="" width="20" height="20"><span>Facebook</span></a>
+          <a class="soc soc--ig" href="https://www.instagram.com/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/instagram/ffffff" alt="" width="20" height="20"><span>Instagram</span></a>
+          <a class="soc soc--tt" href="https://www.tiktok.com/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="" width="20" height="20"><span>TikTok</span></a>
+          <a class="soc soc--wa" href="https://wa.me/51932080615" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/whatsapp/ffffff" alt="" width="20" height="20"><span>WhatsApp</span></a>
+          <a class="soc soc--x" href="https://x.com/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/x/ffffff" alt="" width="20" height="20"><span>X</span></a>
+          <a class="soc soc--tg" href="https://t.me/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/telegram/ffffff" alt="" width="20" height="20"><span>Telegram</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot__bar wrap">© 2026 Cevichería Villa Azul. Todos los derechos reservados.( Creado por-José Alvarez)</div>
+  </footer>
+
+  <!-- Seguimiento flotante -->
+  <button class="pill-order d-none" id="pillOrder" aria-label="Ver estado de tu pedido">
+    <span class="pill__ring"><svg viewBox="0 0 48 26"><path d="M10 13C16 2 34 2 44 13C34 24 16 24 10 13Z" fill="#1478C8"/><path d="M12 13L2 4L4 13L2 22Z" fill="#E23A2E"/><circle cx="36" cy="11" r="1.8" fill="#fff"/></svg></span>
+    <span class="pill__txt"><small id="pillLbl">Tu pedido</small><time id="pillTime">--:--</time></span><span class="pill__go">Ver estado</span>
+  </button>
+
+  <!-- Modal Registro -->
+  <div class="modal fade" id="registroModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content shadow">
+      <div class="modal-header bg-mar"><h5 class="modal-title">Ingresa para pedir</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <p class="text-muted small mb-4">Para gestionar tu carrito y asegurar tu pedido, ingresa tus datos:</p>
+        <form id="formRegistro">
+          <div class="mb-3"><label class="form-label fw-bold small">Nombre y apellido</label><input type="text" class="form-control" id="nombreUsuario" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required placeholder="Ej. Marcos Huamán"></div>
+          <div class="mb-3"><label class="form-label fw-bold small">Correo electrónico</label><input type="email" class="form-control" id="emailUsuario" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required placeholder="correo@ejemplo.com"></div>
+          <div class="mb-3"><label class="form-label fw-bold small">Contraseña</label><input type="password" class="form-control" id="passUsuario" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" required placeholder="••••••••"></div>
+          <button type="submit" class="btn btn-gold w-100 py-2 mt-2">Ingresar</button>
+        </form>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Modal Carrito -->
+  <div class="modal fade" id="carritoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content shadow">
+      <div class="modal-header bg-mar"><h5 class="modal-title">Tu carrito</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body p-4">
+        <div class="table-responsive"><table class="table text-center align-middle">
+          <thead class="table-light"><tr><th class="text-start">Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+          <tbody id="cartItems"></tbody></table></div>
+        <div id="cartEmpty" class="text-center text-muted my-4 py-3">Tu carrito está vacío. Elige tus platos y combos favoritos.</div>
+      </div>
+      <div class="admin-only px-4 pb-2" hidden id="rowPrueba">
+        <label class="form-check d-flex gap-2 align-items-center small fw-bold"><input class="form-check-input mt-0" type="checkbox" id="chkPrueba"> Pedido de prueba (15 s, no cuenta en el reporte de ventas)</label>
+      </div>
+      <div class="modal-footer d-flex justify-content-between bg-light p-3">
+        <h4 class="display fw-bold mb-0" style="color:var(--mar)">Total: S/ <span id="cartTotal">0.00</span></h4>
+        <button type="button" class="btn btn-gold px-4" id="btnConfirmarPedido" disabled>Confirmar pedido</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Modal Estado del pedido -->
+  <div class="modal fade" id="modalEstado" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content track shadow-lg">
+      <div class="trk-head">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <small id="trkNro">Pedido</small>
+        <h5 id="estadoTitulo">Estado de tu pedido</h5>
+        <span class="trk-test" id="trkTest" hidden>Modo prueba · no cuenta en ventas</span>
+      </div>
+      <div class="modal-body">
+        <div class="ringbox" id="ringbox">
+          <div class="water"><i></i></div>
+          <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+          <div class="ringbox__t"><b id="tTime">00:00</b><small id="tLabel">restantes</small></div>
+        </div>
+        <p class="trk-msg" id="trkMsg"></p>
+        <p class="trk-eta" id="trkEtaP">Estará listo hacia las <b id="trkEta">--:--</b></p>
+        <div class="sea" id="sea">
+          <div class="sea__line"><i class="sea__fill"></i></div>
+          <i class="dot" style="left:0"></i><i class="dot" style="left:33.333%"></i><i class="dot" style="left:66.666%"></i><i class="dot" style="left:100%"></i>
+          <div class="fish" aria-hidden="true"><svg viewBox="0 0 48 26"><path d="M10 13C16 2 34 2 44 13C34 24 16 24 10 13Z" fill="#1478C8"/><path d="M12 13L2 4L4 13L2 22Z" fill="#E23A2E"/><circle cx="36" cy="11" r="1.8" fill="#fff"/></svg></div>
+        </div>
+        <ol class="steps" id="steps">
+          <li><b>Recibido</b>La tienda aceptó tu orden</li>
+          <li><b>Alistando</b>Ingredientes frescos y marinado</li>
+          <li><b>En cocina</b>Armando y emplatando</li>
+          <li><b>Listo</b>Para servir o enviar</li>
+        </ol>
+        <details class="trk-sum"><summary>Resumen de tu pedido <b id="trkTotal"></b></summary><ul id="trkItems"></ul></details>
+        <div class="ask" id="ask" hidden>
+          <h5>¡Tu pedido está listo!</h5>
+          <p class="mb-0 small text-muted">¿Quieres que generemos tu boleta en PDF?</p>
+          <div class="row-btn"><button class="btn btn-gold px-4" id="askSi">Sí, generar boleta</button><button class="btn btn-outline-secondary rounded-pill px-4" id="askNo">No, gracias</button></div>
+        </div>
+        <!-- SOLO ADMIN: prueba rápida de 15 segundos -->
+        <button class="demo admin-only" id="btnDemo" hidden>Probar con 15 segundos (solo administrador)</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Modal Dashboard (solo administrador) -->
+  <div class="modal fade" id="dashModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-lg-down"><div class="modal-content dash">
+      <div class="dash__head"><div><small>Panel de administración</small><h5>Cevichería Villa Azul · <span id="dashFecha"></span></h5></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body" id="dashBody"></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/logo-data.js"></script>
+  <script src="js/boleta.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
